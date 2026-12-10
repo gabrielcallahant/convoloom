@@ -1,0 +1,110 @@
+[
+  {
+    "full_name": "ccusage/ccusage",
+    "stars": 19816,
+    "description": "npx ccusage",
+    "language": "Rust",
+    "archived": false,
+    "pushed_at": "2026-12-10T09:52:21Z",
+    "html_url": "https://github.com/ccusage/ccusage"
+  },
+  {
+    "full_name": "junhoyeo/tokscale",
+    "stars": 5989,
+    "description": "\ud83d\udef0\ufe0f Track token usage across AI coding agents from your terminal. \ud83c\udfc5 Global leaderboard with trillions of tokens tracked.",
+    "language": "Rust",
+    "archived": false,
+    "pushed_at": "2026-12-08T02:59:41Z",
+    "html_url": "https://github.com/junhoyeo/tokscale"
+  },
+  {
+    "full_name": "winfunc/opcode",
+    "stars": 22496,
+    "description": "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage interactive Claude Code sessions, run secure background agents, and more.",
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-11-06T14:23:42Z",
+    "html_url": "https://github.com/winfunc/opcode"
+  },
+  {
+    "full_name": "Nwflower/dsh-chat-import",
+    "stars": 341,
+    "description": "Import conversation history from 25+ AI coding agents into DeepSeek Harness as resumable sessions \u2014 tool calls, reasoning and results kept intact, with reverse export and sync. | \u628a",
+    "language": "JavaScript",
+    "archived": false,
+    "pushed_at": "2026-12-09T16:00:10Z",
+    "html_url": "https://github.com/Nwflower/dsh-chat-import"
+  },
+  {
+    "full_name": "thomas-pedersen/cursor-chat-browser",
+    "stars": 517,
+    "description": "A web application for browsing and managing chat histories from the Cursor editor's AI chat feature. View, search, and export your AI conversations in various formats.",
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-08-23T06:37:33Z",
+    "html_url": "https://github.com/thomas-pedersen/cursor-chat-browser"
+  },
+  {
+    "full_name": "Piebald-AI/splitrail",
+    "stars": 235,
+    "description": "Fast, cross-platform, real-time token usage tracker and cost monitor for Claude Code / Codex CLI / Antigravity CLI / Qwen Code / Cline / Zoo Code / Kilo Code / GitHub Copilot / Ope",
+    "language": "Rust",
+    "archived": false,
+    "pushed_at": "2026-12-10T00:54:15Z",
+    "html_url": "https://github.com/Piebald-AI/splitrail"
+  },
+  {
+    "full_name": "wesm/archived-agent-session-viewer",
+    "stars": 88,
+    "description": "Browse, search, and revisit your AI coding sessions. ",
+    "language": "Python",
+    "archived": true,
+    "pushed_at": "2026-02-23T19:33:57Z",
+    "html_url": "https://github.com/wesm/archived-agent-session-viewer"
+  },
+  {
+    "full_name": "prime-radiant-inc/claude-session-viewer",
+    "stars": 44,
+    "description": "Session Explorer: a local web app for browsing Claude Code and OpenAI Codex CLI session histories, built with React Router, Express, and SQLite.",
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-06-09T22:50:37Z",
+    "html_url": "https://github.com/prime-radiant-inc/claude-session-viewer"
+  },
+  {
+    "full_name": "gephi/gephi",
+    "stars": 6728,
+    "description": "Gephi - The Open Graph Viz Platform",
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-12-06T19:36:25Z",
+    "html_url": "https://github.com/gephi/gephi"
+  },
+  {
+    "full_name": "open-webui/open-webui",
+    "stars": 160720,
+    "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+    "language": "Svelte",
+    "archived": false,
+    "pushed_at": "2026-12-10T13:15:32Z",
+    "html_url": "https://github.com/open-webui/open-webui"
+  },
+  {
+    "full_name": "github/spec-kit",
+    "stars": 154914,
+    "description": "\ud83d\udcab Toolkit to help you get started with SDD or any other process!",
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-12-09T23:04:27Z",
+    "html_url": "https://github.com/github/spec-kit"
+  },
+  {
+    "full_name": "khoj-ai/khoj",
+    "stars": 38411,
+    "description": "Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your pers",
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-08-02T01:55:40Z",
+    "html_url": "https://github.com/khoj-ai/khoj"
+  }
+]

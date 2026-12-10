@@ -1,0 +1,13 @@
+[project]
+name = "convoloom"
+version = "0.1.0"
+description = "Local AI conversation relationship graph (ConvoLoom) — name UNCONFIRMED"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+convoloom = "convoloom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["convoloom*"]
