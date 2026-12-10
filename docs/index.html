@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvoLoom 对话织机 · 本机 AI 对话关系图、可复用工作流与安全清理（v0 本地命令行版）</title>
+<meta name="description" content="ConvoLoom v0：本地优先、默认不调用大模型，检测本机各 AI 工具的对话，构建对话关系图，筛选可复用工作流，安全清理垃圾对话。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div class="banner">v0 本地命令行版已实现：Codex 与 OpenCode 的只读发现、索引、关系图、复用草稿、垃圾 dry-run · 其它工具、隔离/恢复、LLM 精修尚未实现 · 本页图中界面均为「设计示意」，不是运行截图</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>ConvoLoom</span><span class="brand-cn">对话织机</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#problem">问题</a>
+      <a href="#pipeline">流程</a>
+      <a href="#graph">对话关系图</a>
+      <a href="#workflow">复用工作流</a>
+      <a href="#cleanup">安全清理</a>
+      <a href="#tokens">Token 预算</a>
+      <a href="#bench">对标</a>
+      <a href="#roadmap">路线图</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">开源 · 本地优先 · 默认 0 次大模型调用</div>
+      <h1>把散落在本机各个 AI 工具里的对话，<br><span class="grad">织成一张关系图</span></h1>
+      <p class="lead">自动检测本机 Claude Code、Codex、Cursor、OpenCode 等工具保存的对话；找出反复出现、可以沉淀成 <b>可复用工作流</b> 的做法；检查并<b>安全清理</b>无用的对话垃圾。全程在本地完成，默认不消耗 token。</p>
+      <div class="cta">
+        <a class="btn primary" href="#pipeline">看工作流程</a>
+        <a class="btn ghost" href="#bench">对标项目</a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="dot d-teal"></span>只读扫描，不改源文件</li>
+        <li><span class="dot d-amber"></span>清理先出 dry-run 报告（隔离区、恢复未实现）</li>
+        <li><span class="dot d-violet"></span>多 worker 按工具分片</li>
+      </ul>
+    </div>
+    <div class="hero-art card">
+      <div class="card-tag">设计示意</div>
+      <svg viewBox="0 0 560 420" role="img" aria-label="对话关系图设计示意：不同 AI 工具的会话作为节点，按关系连线">
+        <defs>
+          <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5eead4" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5b860" stop-opacity=".32"/>
+            <stop offset="100%" stop-color="#f5b860" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".04"/>
+          </pattern>
+        </defs>
+        <rect width="560" height="420" fill="url(#grid)"/>
+        <circle cx="190" cy="190" r="170" fill="url(#glow1)"/>
+        <circle cx="410" cy="250" r="150" fill="url(#glow2)"/>
+
+        <!-- edges -->
+        <g stroke-linecap="round">
+          <!-- repeated task cluster (teal) -->
+          <path d="M120 110 L200 170" stroke="#5eead4" stroke-width="2.6"/>
+          <path d="M200 170 L150 260" stroke="#5eead4" stroke-width="2.6"/>
+          <path d="M150 260 L120 110" stroke="#5eead4" stroke-width="2.6"/>
+          <path d="M200 170 L285 120" stroke="#5eead4" stroke-width="2.6"/>
+          <!-- continuation (violet) -->
+          <path d="M285 120 L360 190" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <path d="M360 190 L450 150" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <!-- same project (slate) -->
+          <path d="M285 120 L330 300" stroke="#94a3b8" stroke-width="1.4" stroke-opacity=".7"/>
+          <path d="M150 260 L250 330" stroke="#94a3b8" stroke-width="1.4" stroke-opacity=".7"/>
+          <path d="M330 300 L250 330" stroke="#94a3b8" stroke-width="1.4" stroke-opacity=".7"/>
+          <!-- shared files (amber) -->
+          <path d="M360 190 L420 290" stroke="#f5b860" stroke-width="2"/>
+          <path d="M420 290 L330 300" stroke="#f5b860" stroke-width="2"/>
+          <!-- near duplicate to junk -->
+          <path d="M420 290 L500 350" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="2 5"/>
+        </g>
+
+        <!-- cluster halo -->
+        <ellipse cx="188" cy="168" rx="118" ry="120" fill="#5eead4" fill-opacity=".05" stroke="#5eead4" stroke-opacity=".35" stroke-dasharray="4 6"/>
+        <text x="92" y="50" class="svg-label teal">重复任务簇 → 可复用工作流候选</text>
+
+        <!-- nodes: color = tool -->
+        <g class="node">
+          <circle cx="120" cy="110" r="17" fill="#f59e0b"/><text x="120" y="115" class="svg-tool">CC</text>
+          <circle cx="200" cy="170" r="22" fill="#10b981"/><text x="200" y="175" class="svg-tool">CX</text>
+          <circle cx="150" cy="260" r="18" fill="#60a5fa"/><text x="150" y="265" class="svg-tool">CU</text>
+          <circle cx="285" cy="120" r="16" fill="#a78bfa"/><text x="285" y="125" class="svg-tool">OC</text>
+
+          <circle cx="360" cy="190" r="18" fill="#f59e0b"/><text x="360" y="195" class="svg-tool">CC</text>
+          <circle cx="450" cy="150" r="15" fill="#10b981"/><text x="450" y="155" class="svg-tool">CX</text>
+
+          <circle cx="330" cy="300" r="16" fill="#60a5fa"/><text x="330" y="305" class="svg-tool">CU</text>
+          <circle cx="250" cy="330" r="13" fill="#a78bfa"/><text x="250" y="335" class="svg-tool">OC</text>
+          <circle cx="420" cy="290" r="14" fill="#f472b6"/><text x="420" y="295" class="svg-tool">GM</text>
+
+          <!-- junk nodes -->
+          <circle cx="500" cy="350" r="11" fill="#1f2433" stroke="#fb7185" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="70" cy="340" r="9" fill="#1f2433" stroke="#fb7185" stroke-width="2" stroke-dasharray="3 3"/>
+          <circle cx="470" cy="60" r="8" fill="#1f2433" stroke="#fb7185" stroke-width="2" stroke-dasharray="3 3"/>
+        </g>
+        <text x="512" y="385" class="svg-label rose" text-anchor="end">垃圾候选（虚线边框）</text>
+      </svg>
+      <div class="legend">
+        <div class="legend-row"><b>节点颜色 = 工具</b>
+          <span><i style="background:#f59e0b"></i>Claude Code</span>
+          <span><i style="background:#10b981"></i>Codex</span>
+          <span><i style="background:#60a5fa"></i>Cursor</span>
+          <span><i style="background:#a78bfa"></i>OpenCode</span>
+          <span><i style="background:#f472b6"></i>Gemini CLI</span>
+        </div>
+        <div class="legend-row"><b>边 = 关系</b>
+          <span><i class="ln" style="background:#5eead4"></i>重复任务</span>
+          <span><i class="ln dashed" style="color:#a78bfa"></i>续接</span>
+          <span><i class="ln" style="background:#f5b860"></i>共享文件</span>
+          <span><i class="ln" style="background:#94a3b8"></i>同项目</span>
+          <span><i class="ln dotted" style="color:#fb7185"></i>近似重复</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">问题</div>
+      <h2>AI 用得越多，本机的对话越乱</h2>
+      <p>每个工具都把会话存在自己的目录里，格式各不相同。时间一长，有价值的经验和无用的碎片混在一起。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card feat">
+        <div class="ico">🗂️</div>
+        <h3>对话分散在各处</h3>
+        <p>Claude Code 是 JSONL，OpenCode 是 SQLite，Cursor 在编辑器的存储目录里……没有一个统一的地方能看到全部。</p>
+      </div>
+      <div class="card feat">
+        <div class="ico">🔁</div>
+        <h3>同一件事反复交代</h3>
+        <p>同样的步骤在不同会话、不同工具里重复解释了很多遍，却没有沉淀成可以复用的 Skill 或流程。</p>
+      </div>
+      <div class="card feat">
+        <div class="ico">🧹</div>
+        <h3>垃圾对话不敢删</h3>
+        <p>空对话、重复、测试、报错循环越积越多。手动清理容易误删有用的内容，也没有恢复的余地。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline" class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">流程</div>
+      <h2>一条流水线，默认全程本地确定性计算</h2>
+      <p>发现 → 适配 → 索引 → 特征 → 建图 → 评分 → 输出。大模型只出现在最后、可选的精修环节。</p>
+    </div>
+    <ol class="pipe">
+      <li><span class="n">1</span><b>发现</b><small>探测已知路径<br>排除敏感文件</small></li>
+      <li><span class="n">2</span><b>适配器</b><small>每个工具一个<br>只读解析</small></li>
+      <li><span class="n">3</span><b>统一索引</b><small>SQLite<br>增量更新（FTS5 未实现）</small></li>
+      <li><span class="n">4</span><b>特征</b><small>哈希 / SimHash<br>TF-IDF / 文件引用</small></li>
+      <li><span class="n">5</span><b>对话关系图</b><small>节点 = 会话<br>边 = 关系</small></li>
+      <li><span class="n">6</span><b>评分</b><small>复用分<br>垃圾分</small></li>
+      <li class="opt"><span class="n">7</span><b>输出</b><small>报告 · 关系图<br>工作流草稿 · dry-run</small></li>
+    </ol>
+
+    <div class="grid-2 mt">
+      <div class="card">
+        <h3>适配器 <span class="pill ok">v0：Codex、OpenCode 已实现</span> <span class="pill warn">其余仅探测或设计</span></h3>
+        <table class="mini">
+          <thead><tr><th>工具</th><th>位置</th><th>核实状态</th></tr></thead>
+          <tbody>
+            <tr><td>Codex CLI</td><td><code>~/.codex/sessions/…/rollout-*.jsonl</code></td><td><span class="pill ok">本机观察到</span></td></tr>
+            <tr><td>OpenCode</td><td><code>~/.local/share/opencode/opencode.db</code></td><td><span class="pill ok">本机观察到</span></td></tr>
+            <tr><td>Claude Code</td><td><code>~/.claude/projects/</code></td><td><span class="pill doc">第三方文档</span></td></tr>
+            <tr><td>Cursor</td><td><code>%APPDATA%\Cursor\User\workspaceStorage</code></td><td><span class="pill doc">第三方文档</span></td></tr>
+            <tr><td>Gemini CLI</td><td><code>~/.gemini/tmp/*/chats/*.json</code></td><td><span class="pill doc">第三方文档</span></td></tr>
+            <tr><td>Cline</td><td><code>VS Code globalStorage/…/tasks/</code></td><td><span class="pill doc">第三方文档</span></td></tr>
+            <tr><td>Grok Bot</td><td><code>agents/&lt;id&gt;/store.db</code>（transcript_entries 表）</td><td><span class="pill warn">位置待核实</span></td></tr>
+            <tr><td>Aider / Windsurf / ChatGPT 导出</td><td>—</td><td><span class="pill warn">待核实</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">敏感文件（auth.json、凭据表、Cookie、.env 等）在排除清单中，一律跳过。</p>
+      </div>
+      <div class="card">
+        <h3>统一数据模型（草案）</h3>
+<pre class="code"><code>{
+  "session_id": "codex:01a1827d-…",
+  "tool": "codex",
+  "source_path": "~/.codex/sessions/…/rollout-….jsonl",
+  "source_sha256": "…",
+  "project_root": "/path/to/project",
+  "message_count": 42,
+  "content_sha256": "…",
+  "simhash": "…",
+  "parse_status": "ok"
+}
+
+// Edge
+{ "src": "codex:…", "dst": "claude-code:…",
+  "type": "repeated_task", "weight": 0.73,
+  "evidence": { "keyword_overlap": ["回测","手续费"] } }</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPH -->
+<section id="graph" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">对话神经网络 <span class="pill warn">解释为设计假设 · 未确认</span></div>
+      <h2>对话关系图：让“哪些对话是一件事”看得见</h2>
+      <p>本设计把「对话神经网络」理解为<b>对话关系图</b>：节点是本机各 AI 工具的会话，边连接同项目、共享文件、重复任务或互为续接的会话。用户没有定义这个词，其他理解方式待确认。</p>
+    </div>
+    <div class="grid-5">
+      <div class="card edge"><i class="ln" style="background:#5eead4"></i><b>重复任务</b><p>用户消息 TF-IDF 相似度高 → 复用工作流的主要来源</p></div>
+      <div class="card edge"><i class="ln" style="background:#f5b860"></i><b>共享文件</b><p>涉及的文件集合重合 → 围绕同一批文件的反复修改</p></div>
+      <div class="card edge"><i class="ln" style="background:#94a3b8"></i><b>同项目</b><p>项目根目录相同 → 按项目聚合</p></div>
+      <div class="card edge"><i class="ln dashed" style="color:#a78bfa"></i><b>续接 / 分叉</b><p>工具记录的父会话、resume、fork → 还原完整过程</p></div>
+      <div class="card edge"><i class="ln dotted" style="color:#fb7185"></i><b>近似重复</b><p>哈希相同或 SimHash 接近 → 去重与垃圾清理来源</p></div>
+    </div>
+    <div class="card mt workers">
+      <h3>多 worker 分片 <span class="pill ok">v0 已实现：按工具/目录分片</span></h3>
+      <div class="wk">
+        <div class="wk-box">协调者<br><small>生成唯一文件清单</small></div>
+        <div class="wk-arrow">→</div>
+        <div class="wk-col">
+          <div class="wk-box sm">worker A · Codex</div>
+          <div class="wk-box sm">worker B · Claude Code</div>
+          <div class="wk-box sm">worker C · Cursor / OpenCode</div>
+        </div>
+        <div class="wk-arrow">→</div>
+        <div class="wk-box">协调者合并<br><small>全局去重 · 建图 · 评分</small></div>
+      </div>
+      <p class="note">分片互不重叠，每个源文件只被读取一次；worker 之间只传结构化特征和哈希，不传对话全文；worker 不调用大模型。</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow" class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">可复用工作流</div>
+      <h2>从反复出现的做法里，规划出 Skill 草稿</h2>
+      <p>对关系图里的“重复任务簇”计算复用分，取排名靠前的候选生成工作流草稿。每一步都附带来源会话的证据指针。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>复用评分维度（本地计算）</h3>
+        <div class="bars">
+          <div><span>复现次数</span><div class="bar"><i style="width:88%"></i></div></div>
+          <div><span>步骤结构</span><div class="bar"><i style="width:74%"></i></div></div>
+          <div><span>结果信号</span><div class="bar"><i style="width:66%"></i></div></div>
+          <div><span>跨工具出现</span><div class="bar"><i style="width:80%"></i></div></div>
+          <div><span>步骤稳定性</span><div class="bar"><i style="width:58%"></i></div></div>
+        </div>
+        <p class="note">条形长度仅为示意，权重未确认。防误判：续接副本、完全重复会话只算一次。</p>
+      </div>
+      <div class="card draft">
+        <div class="card-tag">设计示意</div>
+        <div class="draft-head"><span class="file">workflows/wf-0007/SKILL.md</span><span class="pill warn">draft · 需审核</span></div>
+<pre class="code"><code>---
+name: wf-0007
+description: （什么时候用这个工作流）
+status: draft
+---
+## 适用场景
+## 输入
+## 步骤
+1. …
+2. …
+## 检查点（如何确认做对了）
+## 证据
+- codex:01a1827d…  消息 #3–#18   (sha256 …)
+- cursor:…         消息 #1–#9</code></pre>
+        <p class="note">不自动写入各工具的 skills 目录；只输出到 ConvoLoom 自己的输出目录，由用户决定。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLEANUP -->
+<section id="cleanup" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">安全清理</div>
+      <h2>先报告，再确认，进隔离区，随时可恢复</h2>
+      <p>默认只做 dry-run，不移动任何文件。v0 已实现到 dry-run 报告；后面的用户确认、隔离区、恢复、永久删除都还没有实现。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>扫描</b><small>只读</small></div>
+      <div class="step"><b>分类</b><small>5 类垃圾 + 保护规则</small></div>
+      <div class="step active"><b>dry-run 报告</b><small>默认停在这里</small></div>
+      <div class="step"><b>用户确认</b><small>逐条 / 批量勾选</small></div>
+      <div class="step"><b>移入隔离区</b><small>保留原路径 + manifest</small></div>
+      <div class="step"><b>可恢复</b><small>restore</small></div>
+      <div class="step danger"><b>永久删除</b><small>再次确认才执行</small></div>
+    </div>
+    <div class="grid-2 mt">
+      <div class="card">
+        <h3>垃圾分类</h3>
+        <ul class="ticks">
+          <li><b>空对话</b>：用户消息 0 条或字符数极少</li>
+          <li><b>重复</b>：哈希相同或近似，保留最完整的一份</li>
+          <li><b>中途放弃</b>：只有一两轮，没有结果，之后没有续接</li>
+          <li><b>测试</b>：“test”、“在吗”之类的短测试语</li>
+          <li><b>错误循环</b>：连续多轮同样报错，最终没成功</li>
+        </ul>
+      </div>
+      <div class="card protect">
+        <h3>保护规则（优先于垃圾分）</h3>
+        <ul class="ticks shield">
+          <li>用户手动标记“保留”的会话</li>
+          <li>被复用候选引用为证据的会话</li>
+          <li>有后续续接会话的会话</li>
+          <li>最近 N 天内的会话（N 未确认）</li>
+          <li>解析不完整的会话</li>
+        </ul>
+        <p class="note">SQLite 型存储（如 OpenCode）不直接改源数据库；处理方式未确认。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENS -->
+<section id="tokens" class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Token 效率</div>
+      <h2>默认 0 次大模型调用</h2>
+      <p>发现、解析、去重、聚类、建图、评分、dry-run 全部在本地完成。只有用户主动开启时，才对入围的少量候选做可选精修。</p>
+    </div>
+    <div class="funnel">
+      <div class="fl l0"><b>L0 发现</b><span>文件清单 · 哈希</span><em>0 token</em></div>
+      <div class="fl l1"><b>L1 解析与索引</b><span>适配器 · 增量</span><em>0 token</em></div>
+      <div class="fl l2"><b>L2 特征与建图</b><span>去重 · TF-IDF · 聚类 · 评分</span><em>0 token</em></div>
+      <div class="fl l3"><b>L3 候选筛选</b><span>复用分 Top-K 簇</span><em>0 token</em></div>
+      <div class="fl l4"><b>L4 可选精修</b><span>只发压缩摘要，不发完整对话</span><em>≤ K 次 · 有预算上限</em></div>
+    </div>
+    <div class="grid-3 mt">
+      <div class="card small"><b>预算开关</b><p>llm.enabled 默认 false；可设最大调用次数、单次与总 token 上限。</p></div>
+      <div class="card small"><b>摘要代替全文</b><p>发给模型的是关键词、代表性片段、步骤骨架和证据指针。</p></div>
+      <div class="card small"><b>用量可审计</b><p>每次调用记入 llm_usage 日志；超预算即停止，改用本地模板草稿。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">对标</div>
+      <h2>对标高星开源项目</h2>
+      <p>星数为 2026-12-10 07:17–07:18（AST）通过 GitHub API 查询，会随时间变化。ConvoLoom 是新仓库，星数以仓库页面为准。</p>
+    </div>
+    <div class="table-wrap card">
+      <table class="bench">
+        <thead><tr><th>项目</th><th class="num">Stars</th><th>实际做什么</th><th>与 ConvoLoom 的关系</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/open-webui/open-webui">open-webui/open-webui</a></td><td class="num">160,710</td><td>自托管 AI 聊天界面</td><td>管理自己界面里的对话，不扫描本机其他工具；可参考界面</td></tr>
+          <tr><td><a href="https://github.com/github/spec-kit">github/spec-kit</a></td><td class="num">154,897</td><td>规范驱动开发工具包、可复用流程模板</td><td>事前写规格；ConvoLoom 事后从历史对话提炼</td></tr>
+          <tr><td><a href="https://github.com/khoj-ai/khoj">khoj-ai/khoj</a></td><td class="num">38,410</td><td>可自托管的 AI 第二大脑，文档问答</td><td>偏检索问答，需要模型</td></tr>
+          <tr><td><a href="https://github.com/winfunc/opcode">winfunc/opcode</a></td><td class="num">22,495</td><td>Claude Code 桌面 GUI，会话浏览、用量分析</td><td>单工具会话管理</td></tr>
+          <tr><td><a href="https://github.com/ccusage/ccusage">ccusage/ccusage</a></td><td class="num">19,815</td><td>多编程 Agent 本地 token 用量与费用</td><td>多工具本地数据发现的参考；只做用量</td></tr>
+          <tr><td><a href="https://github.com/gephi/gephi">gephi/gephi</a></td><td class="num">6,728</td><td>开源图可视化与分析平台</td><td>图谱导出（GraphML）与可视化参考</td></tr>
+          <tr><td><a href="https://github.com/junhoyeo/tokscale">junhoyeo/tokscale</a></td><td class="num">5,987</td><td>多 AI 编程 Agent token 用量 CLI + 面板</td><td>数据位置清单、多适配器架构参考</td></tr>
+          <tr><td><a href="https://github.com/thomas-pedersen/cursor-chat-browser">thomas-pedersen/cursor-chat-browser</a></td><td class="num">517</td><td>浏览、搜索、导出 Cursor 聊天记录</td><td>单工具浏览；提供 Cursor 路径依据</td></tr>
+          <tr><td><a href="https://github.com/Nwflower/dsh-chat-import">Nwflower/dsh-chat-import</a></td><td class="num">341</td><td>导入 25+ AI 编程 Agent 聊天记录以续聊</td><td>多工具导入参考</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note center">差异点：在本次检索范围内，没有发现高星项目同时做「跨工具对话关系图 + 从历史对话提炼可复用工作流 + 安全清理」。检索不穷尽，不能断言没有同类项目。</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">路线图</div>
+      <h2>从设计到实现的阶段划分</h2>
+    </div>
+    <div class="road">
+      <div class="rd done"><span class="ph">P0</span><b>设计</b><p>设计文档 + 展示网页</p><em>已完成</em></div>
+      <div class="rd done"><span class="ph">P1</span><b>发现与索引</b><p>Codex + OpenCode 只读发现，SQLite 增量索引</p><em>v0 已实现</em></div>
+      <div class="rd done"><span class="ph">P2</span><b>特征与关系图</b><p>去重、聚类，导出 graph.json / GraphML</p><em>v0 已实现</em></div>
+      <div class="rd done"><span class="ph">P3</span><b>复用候选</b><p>复用评分 + SKILL.md 草稿 + 证据指针</p><em>v0 已实现</em></div>
+      <div class="rd part"><span class="ph">P4</span><b>安全清理</b><p>分类与 dry-run 报告已实现；隔离区、恢复未实现</p><em>部分实现</em></div>
+      <div class="rd"><span class="ph">P5</span><b>可选 LLM 精修</b><p>预算控制、摘要压缩（v0 固定 0 次调用）</p><em>未实现</em></div>
+      <div class="rd"><span class="ph">P6</span><b>更多适配器</b><p>Claude Code、Cursor、Gemini CLI、Cline、Aider…</p><em>未实现</em></div>
+    </div>
+
+    <div class="card mt faq">
+      <h3>待确认（未确认）</h3>
+      <ol>
+        <li>「对话神经网络」是否就是“对话关系图”？</li>
+        <li>项目名是否采用 ConvoLoom？（备选：ConvoSieve、脉络图）</li>
+        <li>首批支持哪些工具？建议 Codex、Claude Code、OpenCode。</li>
+        <li>输出形态：命令行 + 本地网页，还是桌面应用？</li>
+        <li>工作流草稿格式：SKILL.md、Cursor 规则，还是通用 Markdown？</li>
+        <li>垃圾判定阈值、保护期、SQLite 存储的清理方式。</li>
+        <li>是否需要 LLM 精修？预算多少？技术栈与许可证？</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><b>ConvoLoom 对话织机</b> · v0 本地命令行版（Codex / OpenCode）已实现</div>
+    <div class="muted">页面中的图谱、面板、条形图均为设计示意，不是运行中的产品截图。</div>
+  </div>
+</footer>
+
+<script src="app.js"><\/script>
+</body>
+</html>
