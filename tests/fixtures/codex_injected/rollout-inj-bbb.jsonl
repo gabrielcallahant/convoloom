@@ -1,0 +1,4 @@
+{"type": "session_meta", "timestamp": "2026-02-02T12:00:00Z", "payload": {"session_id": "inj-bbb", "cwd": "/tmp/proj-injected", "timestamp": "2026-02-02T12:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-02-02T12:00:01Z", "payload": {"type": "message", "role": "user", "id": "env1", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>/tmp/proj-injected</cwd>\n  <shell>bash</shell>\n  <current_date>2026-10-28</current_date>\n  <timezone>Asia/Shanghai</timezone>\n</environment_context>"}]}}
+{"type": "response_item", "timestamp": "2026-02-02T12:00:02Z", "payload": {"type": "message", "role": "user", "id": "u1", "content": [{"type": "input_text", "text": "请帮我写一个回测脚本 backtest.py 计算手续费"}]}}
+{"type": "response_item", "timestamp": "2026-02-02T12:00:03Z", "payload": {"type": "message", "role": "assistant", "id": "a1", "content": [{"type": "output_text", "text": "done"}]}}
