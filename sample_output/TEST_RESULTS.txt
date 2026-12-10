@@ -1,0 +1,14 @@
+test_codex_parse_and_dedup_edges (tests.test_convoloom.ConvoLoomTests.test_codex_parse_and_dedup_edges) ... ok
+test_exclusions (tests.test_convoloom.ConvoLoomTests.test_exclusions) ... ok
+test_junk_protect_reuse_evidence (tests.test_convoloom.ConvoLoomTests.test_junk_protect_reuse_evidence) ... ok
+test_opencode_readonly_and_skips_credentials (tests.test_convoloom.ConvoLoomTests.test_opencode_readonly_and_skips_credentials) ... ok
+test_protection_and_dry_run_scan (tests.test_convoloom.ConvoLoomTests.test_protection_and_dry_run_scan) ... ok
+test_draft_and_graph_do_not_contain_environment_context (tests.test_convoloom.InjectedContextTitleTests.test_draft_and_graph_do_not_contain_environment_context) ... ok
+test_fixture_really_has_environment_context_before_user_task (tests.test_convoloom.InjectedContextTitleTests.test_fixture_really_has_environment_context_before_user_task) ... ok
+test_title_falls_back_to_project_name_when_only_environment_context (tests.test_convoloom.InjectedContextTitleTests.test_title_falls_back_to_project_name_when_only_environment_context) ... ok
+test_title_skips_environment_context (tests.test_convoloom.InjectedContextTitleTests.test_title_skips_environment_context) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.050s
+
+OK
