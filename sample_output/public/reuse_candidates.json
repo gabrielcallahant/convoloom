@@ -1,0 +1,77 @@
+{
+  "thresholds_unconfirmed": {
+    "recurrence": 0.3,
+    "structure": 0.2,
+    "outcome": 0.2,
+    "cross_tool": 0.15,
+    "stability": 0.15
+  },
+  "min_cluster_size": 2,
+  "candidates": [
+    {
+      "candidate_id": "wf-0001",
+      "cluster_sessions": [
+        "codex:01a1827d-1bc8-76b0-b72a-979fe124f844",
+        "codex:01a1827d-8240-72b2-a049-c10d1b3f37f0",
+        "codex:01a1829f-393e-7b22-96ab-d090a4c5de0e",
+        "opencode:ses_e7d734f38ffeDvBog4pRCoxylT",
+        "opencode:ses_e7d737ebbffeA5ZER2sVppefK1",
+        "opencode:ses_e7d74f404ffe1lQPa06MSnhzTz"
+      ],
+      "reuse_score": 0.4704,
+      "score_breakdown": {
+        "recurrence": 0.8115,
+        "structure": 0.0333,
+        "outcome": 0.15,
+        "cross_tool": 1.0,
+        "stability": 0.2687
+      },
+      "evidence": [
+        {
+          "session_id": "codex:01a1827d-1bc8-76b0-b72a-979fe124f844",
+          "seq_range": [
+            6,
+            6
+          ]
+        },
+        {
+          "session_id": "codex:01a1827d-8240-72b2-a049-c10d1b3f37f0",
+          "seq_range": [
+            6,
+            6
+          ]
+        },
+        {
+          "session_id": "codex:01a1829f-393e-7b22-96ab-d090a4c5de0e",
+          "seq_range": [
+            6,
+            6
+          ]
+        },
+        {
+          "session_id": "opencode:ses_e7d734f38ffeDvBog4pRCoxylT",
+          "seq_range": [
+            1,
+            1
+          ]
+        },
+        {
+          "session_id": "opencode:ses_e7d737ebbffeA5ZER2sVppefK1",
+          "seq_range": [
+            1,
+            1
+          ]
+        },
+        {
+          "session_id": "opencode:ses_e7d74f404ffe1lQPa06MSnhzTz",
+          "seq_range": [
+            1,
+            1
+          ]
+        }
+      ],
+      "draft_path": "/tmp/convoloom-public-new/workflows/wf-0001/SKILL.md",
+      "status": "proposed"
+    }
+  ]
+}

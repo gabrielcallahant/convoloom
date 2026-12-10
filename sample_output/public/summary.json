@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-10T13:28:01.026446+00:00",
+  "timezone_note": "box clock America/Halifax (UTC-4); ISO timestamps above are UTC",
+  "project_name": "ConvoLoom（对话织机）— name UNCONFIRMED",
+  "conversation_neural_net_meaning": "conversation relationship graph — UNCONFIRMED",
+  "llm_calls": 0,
+  "discovery": [
+    {
+      "tool": "codex",
+      "status": "found",
+      "paths": [
+        "~/.codex/sessions"
+      ],
+      "source_count": 4,
+      "note": ""
+    },
+    {
+      "tool": "opencode",
+      "status": "found",
+      "paths": [
+        "~/.local/share/opencode/opencode.db"
+      ],
+      "source_count": 10,
+      "note": ""
+    },
+    {
+      "tool": "claude_code",
+      "status": "not_found",
+      "paths": [],
+      "source_count": 0,
+      "note": "Claude Code paths (documented)"
+    },
+    {
+      "tool": "gemini_cli",
+      "status": "not_found",
+      "paths": [],
+      "source_count": 0,
+      "note": "Gemini CLI paths (documented)"
+    },
+    {
+      "tool": "cursor_ide",
+      "status": "not_found",
+      "paths": [],
+      "source_count": 0,
+      "note": "Cursor IDE paths (documented)"
+    },
+    {
+      "tool": "grok_build",
+      "status": "not_found",
+      "paths": [],
+      "source_count": 0,
+      "note": "Grok Build paths (documented)"
+    }
+  ],
+  "source_ref_count": 14,
+  "session_count": 14,
+  "edge_count": 106,
+  "edges_by_type": {
+    "same_project": 48,
+    "shared_files": 16,
+    "near_duplicate": 14,
+    "repeated_task": 28
+  },
+  "reuse_candidate_count": 1,
+  "junk_candidate_count": 11,
+  "junk_unprotected_count": 8,
+  "parse_error_count": 0,
+  "parse_errors": [],
+  "worker_stats": [
+    {
+      "worker_id": "codex-0",
+      "path": "/tmp/convoloom-public-new/shards/codex-0.json",
+      "parsed": 4,
+      "skipped_unchanged": 0,
+      "parse_errors": []
+    },
+    {
+      "worker_id": "opencode-0",
+      "path": "/tmp/convoloom-public-new/shards/opencode-0.json",
+      "parsed": 10,
+      "skipped_unchanged": 0,
+      "parse_errors": []
+    }
+  ],
+  "source_files_unchanged_sha256": true,
+  "thresholds_unconfirmed": true,
+  "outputs": {
+    "graph_json": "/tmp/convoloom-public-new/graph.json",
+    "graph_graphml": "/tmp/convoloom-public-new/graph.graphml",
+    "reuse": "/tmp/convoloom-public-new/reuse_candidates.json",
+    "junk": "/tmp/convoloom-public-new/junk_dry_run.json",
+    "index": "/tmp/convoloom-public-new/index.sqlite"
+  }
+}

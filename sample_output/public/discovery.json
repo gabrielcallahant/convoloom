@@ -1,0 +1,48 @@
+[
+  {
+    "tool": "codex",
+    "status": "found",
+    "paths": [
+      "~/.codex/sessions"
+    ],
+    "source_count": 4,
+    "note": ""
+  },
+  {
+    "tool": "opencode",
+    "status": "found",
+    "paths": [
+      "~/.local/share/opencode/opencode.db"
+    ],
+    "source_count": 10,
+    "note": ""
+  },
+  {
+    "tool": "claude_code",
+    "status": "not_found",
+    "paths": [],
+    "source_count": 0,
+    "note": "Claude Code paths (documented)"
+  },
+  {
+    "tool": "gemini_cli",
+    "status": "not_found",
+    "paths": [],
+    "source_count": 0,
+    "note": "Gemini CLI paths (documented)"
+  },
+  {
+    "tool": "cursor_ide",
+    "status": "not_found",
+    "paths": [],
+    "source_count": 0,
+    "note": "Cursor IDE paths (documented)"
+  },
+  {
+    "tool": "grok_build",
+    "status": "not_found",
+    "paths": [],
+    "source_count": 0,
+    "note": "Grok Build paths (documented)"
+  }
+]

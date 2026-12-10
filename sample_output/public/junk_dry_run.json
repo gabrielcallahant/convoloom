@@ -1,0 +1,203 @@
+{
+  "mode": "dry-run",
+  "thresholds_unconfirmed": {
+    "EMPTY_CHAR_THRESHOLD": 50,
+    "ABANDONED_MAX_USER_TURNS": 2,
+    "RECENT_PROTECT_DAYS": 7,
+    "ERROR_LOOP_MIN_REPEATS": 3
+  },
+  "note": "v0 never moves/deletes sources; SQLite source DBs are never modified; no purge implemented",
+  "candidates": [
+    {
+      "session_id": "codex:01a1827e-8871-7842-bbc3-08a7d9f5633b",
+      "junk_score": 0.55,
+      "categories": [
+        "duplicate"
+      ],
+      "reasons": [
+        "near_duplicate of a richer session"
+      ],
+      "size_bytes": 184648,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d7c8ce5ffeQ2TPUsaWhaNRwY",
+      "junk_score": 0.8,
+      "categories": [
+        "abandoned",
+        "duplicate"
+      ],
+      "reasons": [
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d79e4e8ffeTJU1tVHMmXgRNv",
+      "junk_score": 1.0,
+      "categories": [
+        "abandoned",
+        "duplicate",
+        "empty"
+      ],
+      "reasons": [
+        "user_turn_count=1, char_count=23 < 50",
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d78738cffeBab2LJE0CH9BmY",
+      "junk_score": 0.8,
+      "categories": [
+        "abandoned",
+        "duplicate"
+      ],
+      "reasons": [
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d785f74ffedvgbn6almO1XXH",
+      "junk_score": 1.0,
+      "categories": [
+        "abandoned",
+        "duplicate",
+        "empty"
+      ],
+      "reasons": [
+        "user_turn_count=1, char_count=23 < 50",
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d77e9ccffefcHLw7QtBeba3C",
+      "junk_score": 0.25,
+      "categories": [
+        "abandoned"
+      ],
+      "reasons": [
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d77dc0bffeDVPfDKS0SkpJUx",
+      "junk_score": 1.0,
+      "categories": [
+        "abandoned",
+        "duplicate",
+        "empty"
+      ],
+      "reasons": [
+        "user_turn_count=1, char_count=23 < 50",
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d7752dcffeujlte7izc8xqiz",
+      "junk_score": 0.8,
+      "categories": [
+        "abandoned",
+        "duplicate"
+      ],
+      "reasons": [
+        "near_duplicate of a richer session",
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": false,
+      "protect_reasons": [],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d74f404ffe1lQPa06MSnhzTz",
+      "junk_score": 0.25,
+      "categories": [
+        "abandoned"
+      ],
+      "reasons": [
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": true,
+      "protect_reasons": [
+        "referenced_by_reuse_candidate"
+      ],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d737ebbffeA5ZER2sVppefK1",
+      "junk_score": 0.25,
+      "categories": [
+        "abandoned"
+      ],
+      "reasons": [
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": true,
+      "protect_reasons": [
+        "referenced_by_reuse_candidate"
+      ],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    },
+    {
+      "session_id": "opencode:ses_e7d734f38ffeDvBog4pRCoxylT",
+      "junk_score": 0.25,
+      "categories": [
+        "abandoned"
+      ],
+      "reasons": [
+        "user_turns<=2 and weak outcome signal"
+      ],
+      "size_bytes": 344064,
+      "protected": true,
+      "protect_reasons": [
+        "referenced_by_reuse_candidate"
+      ],
+      "dry_run": true,
+      "action": "none — dry-run only; sources not moved or deleted"
+    }
+  ],
+  "cleanup_eligible_count": 8,
+  "protected_count": 3
+}

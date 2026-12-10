@@ -1,0 +1,114 @@
+[
+  {
+    "tool": "codex",
+    "path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T20-30-01-01a1827d-1bc8-76b0-b72a-979fe124f844.jsonl",
+    "kind": "file",
+    "size": 113387,
+    "mtime": 1796888596.1665535,
+    "native_id": null
+  },
+  {
+    "tool": "codex",
+    "path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T20-30-25-01a1827d-8240-72b2-a049-c10d1b3f37f0.jsonl",
+    "kind": "file",
+    "size": 184822,
+    "mtime": 1796888624.7534657,
+    "native_id": null
+  },
+  {
+    "tool": "codex",
+    "path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T20-31-32-01a1827e-8871-7842-bbc3-08a7d9f5633b.jsonl",
+    "kind": "file",
+    "size": 184648,
+    "mtime": 1796888613.5656505,
+    "native_id": null
+  },
+  {
+    "tool": "codex",
+    "path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T21-07-16-01a1829f-393e-7b22-96ab-d090a4c5de0e.jsonl",
+    "kind": "file",
+    "size": 162784,
+    "mtime": 1796888590.3497586,
+    "native_id": null
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d7c8ce5ffeQ2TPUsaWhaNRwY"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d79e4e8ffeTJU1tVHMmXgRNv"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d78738cffeBab2LJE0CH9BmY"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d785f74ffedvgbn6almO1XXH"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d77e9ccffefcHLw7QtBeba3C"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d77dc0bffeDVPfDKS0SkpJUx"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d7752dcffeujlte7izc8xqiz"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d74f404ffe1lQPa06MSnhzTz"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d737ebbffeA5ZER2sVppefK1"
+  },
+  {
+    "tool": "opencode",
+    "path": "~/.local/share/opencode/opencode.db",
+    "kind": "sqlite_session",
+    "size": 344064,
+    "mtime": 1796888591.1418772,
+    "native_id": "ses_e7d734f38ffeDvBog4pRCoxylT"
+  }
+]
