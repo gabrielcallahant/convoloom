@@ -1,0 +1,76 @@
+{
+  "candidate_id": "wf-0001",
+  "cluster_sessions": [
+    "codex:01a1827d-1bc8-76b0-b72a-979fe124f844",
+    "codex:01a1827d-8240-72b2-a049-c10d1b3f37f0",
+    "codex:01a1829f-393e-7b22-96ab-d090a4c5de0e",
+    "opencode:ses_e7d734f38ffeDvBog4pRCoxylT",
+    "opencode:ses_e7d737ebbffeA5ZER2sVppefK1",
+    "opencode:ses_e7d74f404ffe1lQPa06MSnhzTz"
+  ],
+  "score_breakdown": {
+    "recurrence": 0.8115075629572489,
+    "structure": 0.03333333333333333,
+    "outcome": 0.15,
+    "cross_tool": 1.0,
+    "stability": 0.2686507936507937,
+    "reuse_score": 0.47041655460146037
+  },
+  "evidence": [
+    {
+      "session_id": "codex:01a1827d-1bc8-76b0-b72a-979fe124f844",
+      "seq_range": [
+        6,
+        6
+      ],
+      "source_path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T20-30-01-01a1827d-1bc8-76b0-b72a-979fe124f844.jsonl",
+      "source_sha256": "36da95b6b75be057db77940efe3adc68598b0e4a3525d60cca352580f6571f83"
+    },
+    {
+      "session_id": "codex:01a1827d-8240-72b2-a049-c10d1b3f37f0",
+      "seq_range": [
+        6,
+        6
+      ],
+      "source_path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T20-30-25-01a1827d-8240-72b2-a049-c10d1b3f37f0.jsonl",
+      "source_sha256": "e9cacef740c59444e09550e194d94e81aef1f2127f56ed6a13c187f0440a3237"
+    },
+    {
+      "session_id": "codex:01a1829f-393e-7b22-96ab-d090a4c5de0e",
+      "seq_range": [
+        6,
+        6
+      ],
+      "source_path": "~/.codex/sessions/2026/10/28/rollout-2026-10-28T21-07-16-01a1829f-393e-7b22-96ab-d090a4c5de0e.jsonl",
+      "source_sha256": "0ce5b2dfa67adc128bc180bc88c6b5ea69e5088b1b142d03aaa91938ae9f6954"
+    },
+    {
+      "session_id": "opencode:ses_e7d734f38ffeDvBog4pRCoxylT",
+      "seq_range": [
+        1,
+        1
+      ],
+      "source_path": "~/.local/share/opencode/opencode.db#session=ses_e7d734f38ffeDvBog4pRCoxylT",
+      "source_sha256": "3def7e396d88829b28ec0698a75fbca87e01fd8929a0f885ed2ab053fec2bb30"
+    },
+    {
+      "session_id": "opencode:ses_e7d737ebbffeA5ZER2sVppefK1",
+      "seq_range": [
+        1,
+        1
+      ],
+      "source_path": "~/.local/share/opencode/opencode.db#session=ses_e7d737ebbffeA5ZER2sVppefK1",
+      "source_sha256": "6d26c97d9d12d3c7c91ceed462b08c9fefc510b42b844f23220f966089b11185"
+    },
+    {
+      "session_id": "opencode:ses_e7d74f404ffe1lQPa06MSnhzTz",
+      "seq_range": [
+        1,
+        1
+      ],
+      "source_path": "~/.local/share/opencode/opencode.db#session=ses_e7d74f404ffe1lQPa06MSnhzTz",
+      "source_sha256": "5eb4bef0532ef764d4049b65db58efc094785525878eecd80bb0891c0ab57bfd"
+    }
+  ],
+  "thresholds_unconfirmed": true
+}
